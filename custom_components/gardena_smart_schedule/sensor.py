@@ -133,4 +133,11 @@ class GardenaScheduleSensor(
         }
         if self._valve_id is not None:
             attrs["valve_id"] = self._valve_id
+        else:
+            # A device-wide sensor whose schedules all target one valve (an
+            # irrigation controller with only one zone scheduled) still names
+            # that valve, so the card can put it on the right zone.
+            valve_ids = {s.valve_id for s in schedules if s.valve_id is not None}
+            if len(valve_ids) == 1:
+                attrs["valve_id"] = next(iter(valve_ids))
         return attrs

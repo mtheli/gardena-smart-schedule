@@ -70,7 +70,7 @@ The integration creates sensor entities for each device (or each valve on multi-
 | `schedules` | List of scheduled events with start/end times and recurrence days |
 | `device_id` | Gardena device ID                                |
 | `serial`    | Device serial number                             |
-| `valve_id`  | Valve identifier (multi-valve devices only)      |
+| `valve_id`  | Valve the schedules belong to (when they all target one valve) |
 | `paused`    | Whether the schedule is currently paused         |
 
 ## Related Projects
